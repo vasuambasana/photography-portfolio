@@ -96,7 +96,7 @@ const photosJson = JSON.stringify(photos).replace(/</g, '\\u003c');
     </div>
   </section>
 
-  <script type="application/json" id="match-photos" set:html={photosJson} />
+  <script is:inline type="application/json" id="match-photos" set:html={photosJson} />
   <script>
     import { paletteDistance, paletteFromPixels, rgbToLab, type Lab, type Swatch } from '../utils/palette';
 

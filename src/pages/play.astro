@@ -152,9 +152,9 @@ const phoneJson = JSON.stringify(phoneRounds).replace(/</g, '\\u003c');
       </div>
     </div>
   </section>
-  <script type="application/json" id="phone-rounds" set:html={phoneJson} />
+  <script is:inline type="application/json" id="phone-rounds" set:html={phoneJson} />
 
-  <script type="application/json" id="play-rounds" set:html={roundsJson} />
+  <script is:inline type="application/json" id="play-rounds" set:html={roundsJson} />
   <script>
     import { DIALS, dailyIndex, dayNumber, dialScore, formatFocal, formatIso, formatShutterStop, markFor, MARK_EMOJI, nextStreak, shareText } from '../utils/game';
     import type { Mark } from '../utils/game';

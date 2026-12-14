@@ -34,8 +34,8 @@ the site; `sharp` strips the coordinates from the published JPEG.
 Describe what is visible, for someone who cannot see it. Specific and concrete.
 
 `alt: "A street photograph"` is the ingest fallback, the category with an article in front.
-It is not alt text. 92 of 127 photos currently carry this; `npm run validate` reports the
-count and `npm run backfill-ai` regenerates them.
+It is not alt text. None carry it now (92 of 127 once did); `npm run validate` reports the
+count and `npm run backfill-ai` regenerates any that come back.
 
 Alt text must not simply repeat the title.
 
