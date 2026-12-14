@@ -47,11 +47,12 @@ npm run check      # astro check / TypeScript
 npm run build      # the real test. Image processing is where things break
 ```
 
-CI runs all four on PRs to `main`/`dev`. The build takes several minutes because Astro
-generates ~500 responsive image variants from 127 source photos.
+CI runs all four on PRs to `main`/`dev`. The build takes a few minutes because Astro
+generates ~1,400 responsive image variants from 127 source photos.
 
-No new dependency without justifying it: `sharp` and `tailwindcss` are the only runtime
-ones that aren't Astro itself.
+No new dependency without justifying it. Beyond Astro and its integrations, the runtime
+ones are `sharp`, `tailwindcss`, and `react`/`react-dom` for the lightbox island. The
+Partytown integration runs Google Analytics and Clarity off the main thread.
 
 ## Content model
 
@@ -93,6 +94,11 @@ is the slug and therefore the URL (`/photo/<slug>`).
 - `src/pages/photo/[slug].astro` builds its filmstrip/lightbox payload **once** in
   `getStaticPaths`, shared across all 127 pages. Keep it that way. Moving `getImage()`
   calls inside the per-page map multiplies build time by 127.
+- **Never read `image.width` / `.height` / `.src` off an imported photo in a page.** In
+  Astro 4 any property read marks the original as used, and the build then ships the
+  full-size JPEG to `dist/_astro/`, unlinked but public. That was 128MB of every deploy.
+  Use `aspectRatio()` from `src/utils/image.ts`, or pass the image to `getImage()` /
+  `<Image>`. After a build, `ls dist/_astro/*.jpg` should list nothing.
 
 ## Labs
 
@@ -134,8 +140,8 @@ JPEG into `src/assets/photos/<category>/` and the markdown into `src/content/pho
 | `npm run validate` | Content integrity checks |
 
 Ingest needs `GEMINI_API_KEY` in `.env`. Without it, `add-photo` writes placeholder copy
-rather than failing, which is how 92 of 127 photos ended up with `alt: "A <category>
-photograph"`. `npm run validate` reports the current count.
+rather than failing, which is how 92 of 127 photos once ended up with `alt: "A <category>
+photograph"` (all rewritten since). `npm run validate` reports the current count.
 
 `slugs fix` rewrites live URLs. Run `check` first.
 

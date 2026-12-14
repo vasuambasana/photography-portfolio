@@ -8,6 +8,7 @@ import { neighbours, photosInCategory, sortPhotos } from '../../utils/photos';
 import { exifData, metaDescription } from '../../utils/seo';
 import { Image } from 'astro:assets';
 import { cameraName } from '../../utils/camera';
+import { aspectRatio } from '../../utils/image';
 import { developDuration } from '../../utils/exposure';
 import { getArchive } from '../../data/archive';
 import type { PhotoFacts } from '../../data/archive';
@@ -104,7 +105,7 @@ const display = await getImage({ src: image, width: 1800, format: 'webp' });
 // the column and no taller than 82vh, so its width is also capped by its own shape.
 const smaller = await Promise.all([800, 1200].map((width) => getImage({ src: image, width, format: 'webp' })));
 const displaySrcset = [...smaller.map((v, i) => `${v.src} ${[800, 1200][i]}w`), `${display.src} 1800w`].join(', ');
-const displaySizes = `min(100vw, ${Math.round(82 * (image.width / image.height))}vh)`;
+const displaySizes = `min(100vw, ${Math.round(82 * aspectRatio(image))}vh)`;
 const initialIndex = clientPhotos.findIndex((p) => p.slug === photo.slug);
 const ambient = clientPhotos[initialIndex]?.thumb ?? display.src;
 
@@ -453,7 +454,7 @@ const accentCss = accent
       <a data-card-save class="labs-tool no-underline">Save image</a>
     </div>
   </dialog>
-  <script type="application/json" id="photo-facts" set:html={photoFacts} />
+  <script is:inline type="application/json" id="photo-facts" set:html={photoFacts} />
 </PhotoLayout>
 
 <script>

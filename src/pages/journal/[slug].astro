@@ -144,7 +144,7 @@ const { prev: newerEntry, next: olderEntry } = neighbours(allEntries, entry.slug
     <div class="max-w-prose mx-auto journal-body">
       <Content />
     </div>
-    <script type="application/json" id="photo-previews" set:html={previewJson} />
+    <script is:inline type="application/json" id="photo-previews" set:html={previewJson} />
 
     <!-- Tags -->
     {tags.length > 0 && (

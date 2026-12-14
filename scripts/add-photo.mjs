@@ -150,7 +150,6 @@ async function collectImages(inputPath) {
   for (const filePath of allFiles) {
     const fileName = path.basename(filePath);
     const ext = path.extname(filePath).toLowerCase();
-    const baseName = path.basename(filePath, ext);
 
     // 1. Content MD5 Hash Check (Exact content duplicates)
     const hash = getFileHash(filePath);

@@ -8,6 +8,7 @@ import { sortPhotos } from '../utils/photos';
 import { decorate, publishedJournal, sortJournal } from '../utils/journal';
 import { developDuration, exposureValue } from '../utils/exposure';
 import type { Photo } from '../utils/photos';
+import { aspectRatio } from '../utils/image';
 
 const allPhotos = await getCollection('photos');
 const featuredPhotos = sortPhotos(allPhotos.filter((p) => p.data.featured)).slice(0, 12);
@@ -24,7 +25,7 @@ const heroPhoto = allPhotos.find((p) => p.slug === 'twilight-over-manhattan') ??
 // phones. Architecture, nature and night only, so a stranger's portrait never ends up
 // under the headline.
 const HERO_CATEGORIES = new Set(['architecture', 'nature', 'night']);
-const aspect = (p: Photo) => p.data.image.width / p.data.image.height;
+const aspect = (p: Photo) => aspectRatio(p.data.image);
 const heroCandidates = sortPhotos(allPhotos).filter((p) => HERO_CATEGORIES.has(p.data.category));
 
 async function heroEntry(p: Photo, widths: number[]) {
@@ -74,7 +75,7 @@ const social = await getImage({ src: heroPhoto.data.image, width: 1200, height: 
       
       <!-- Hero photograph: a different one each visit. The pick happens inline, right
            here, so the chosen image starts loading at once instead of after a default. -->
-      <script type="application/json" id="hero-pool" set:html={heroJson} />
+      <script is:inline type="application/json" id="hero-pool" set:html={heroJson} />
       <div class="absolute inset-0" id="hero-frame">
         <img
           id="hero-img"
