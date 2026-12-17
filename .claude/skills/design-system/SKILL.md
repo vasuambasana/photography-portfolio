@@ -112,7 +112,7 @@ What exists, so it gets reused rather than rebuilt:
 | Photo accent | `pages/photo/[slug].astro`, `accentFromPalette()` | The page's accent (and a faint surface tint) from the photo's most vivid colour, held to 4.5:1 in both themes |
 | Colour filter, seen | gallery page, `scripts/seen.ts` | One swatch per colour family the archive holds (`FAMILIES`); opened and new-since-last-visit badges. The privacy page has the button that forgets |
 | Your eye | `scripts/your-eye.ts`, `utils/eye.ts` | After six opened photos: after-dark share, lens lean, subject, colour; shareable card |
-| After dark, shake | `pages/index.astro`, `scripts/hero.ts` | After 8pm local, the hero leads with EV < 5 photos; shake a phone for another |
+| After dark | `pages/index.astro`, `scripts/hero.ts` | After 8pm local, the hero leads with EV < 5 photos |
 
 ### Labs
 
@@ -128,6 +128,7 @@ styles for what they are (`.tool-btn`), and use `js-only` for controls that need
 | Colour match | `pages/match.astro` | Camera, picture or picked colour matched to the archive's palettes on the device, with hysteresis |
 | Phone or camera? | `scripts/phone-or-camera.ts` | Second game on `/play` (`#phone`); answer is the recorded make (`isPhone()`) |
 | Guess the exposure | `pages/play.astro`, `utils/game.ts` | Daily photo, three log-scale dials, scored in stops |
+| Shake | `scripts/hero.ts` | Shake a phone for another hero photograph. In Labs because iOS asks for motion access |
 | Torch | `pages/404.astro` | The lost page is dark; a torch follows the pointer or focus |
 
 Colours measured from photographs (swatches, palette bars) arrive as data in inline styles

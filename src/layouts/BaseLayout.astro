@@ -12,16 +12,9 @@ export type Props = SEOProps;
 
 const seo = Astro.props;
 
-// Labs: experiments are opt-in on the live site, and on by default everywhere else (the
-// dev branch preview, local dev), so work in progress is seen before it is promoted.
-// The build knows its branch from Cloudflare: Workers Builds (wrangler.jsonc, the
-// workers.dev previews) sets WORKERS_CI_BRANCH, Pages sets CF_PAGES_BRANCH.
-// LABS_DEFAULT=on|off overrides both.
-const env = (name: string): string | undefined => process.env[name] ?? import.meta.env[name];
-const branch = env('WORKERS_CI_BRANCH') ?? env('CF_PAGES_BRANCH');
-const labsDefault = env('LABS_DEFAULT')
-  ? env('LABS_DEFAULT') === 'on'
-  : import.meta.env.DEV || (branch !== undefined && branch !== 'main');
+// Labs: experiments are opt-in everywhere, so previews and local dev show what a visitor
+// to the live site sees. Build or run with LABS_DEFAULT=on to start with them on.
+const labsDefault = (process.env.LABS_DEFAULT ?? import.meta.env.LABS_DEFAULT) === 'on';
 ---
 
 <!doctype html>

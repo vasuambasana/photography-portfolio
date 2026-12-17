@@ -16,7 +16,7 @@
     root.classList.add('js');
 
     // Labs: ?labs=on|off sets it, the visitor's stored choice keeps it, and the build
-    // default (on for dev previews, off on the live site) applies otherwise.
+    // default (off, unless LABS_DEFAULT=on) applies otherwise.
     let labs = root.dataset.labsDefault === 'on';
     try {
       const url = new URL(location.href);

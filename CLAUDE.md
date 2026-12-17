@@ -109,16 +109,16 @@ is the slug and therefore the URL (`/photo/<slug>`).
 
 Experiments go behind the Labs switch, not straight onto the site. Visitors opt in at
 `/labs` (or `?labs=on`, which is stored and then dropped from the address); the choice
-lives in their browser. Labs is **on by default** in `astro dev` and in Cloudflare preview
-builds of any branch but `main` (the build reads `WORKERS_CI_BRANCH` from Workers Builds,
-which is what `wrangler.jsonc` and the workers.dev previews use, or `CF_PAGES_BRANCH` from
-Pages), and off on the live site. `LABS_DEFAULT=on|off` overrides both. So `dev` is where
-Labs work is seen, and promoting to `main` ships it switched off until a visitor asks.
+lives in their browser. Labs is **off by default everywhere**: the live site, Cloudflare
+previews and `astro dev`. Turn it on at `/labs` to see Labs work, or set `LABS_DEFAULT=on`
+for a build or dev server that starts with it on.
 
 Markup uses `labs-only` / `stable-only`; scripts check `labsOn()` from `scripts/labs.ts`.
 The design-system skill lists every experiment and how one graduates. Still in Labs: colour
-match, the two games on `/play`, and the 404 page's torch. Anything the site remembers about
-a visit, Labs or not, stays in the visitor's browser (see the privacy page), never sent.
+match, the two games on `/play`, shake on the home page, and the 404 page's torch. Anything
+the site remembers about a visit, Labs or not, stays in the visitor's browser (see the privacy
+page), never sent. Put `data-clarity-mask="true"` on anything that shows it, so Clarity's
+recordings don't carry it either.
 
 Build-time measurements (palettes, colour rhymes, exposure values) come from
 `src/data/archive.ts`, computed once per build. Call `getArchive()`, don't re-read images.
