@@ -45,9 +45,14 @@ npm run validate   # content checks (orphan images, bad refs, alt text, pin coll
 npm run test       # vitest, pure logic in src/utils (fast, <1s)
 npm run check      # astro check / TypeScript
 npm run build      # the real test. Image processing is where things break
+npm run test:e2e   # Playwright in e2e/: lightbox, gallery filters, Labs. Tests dist/, so build first
 ```
 
-CI runs all four on PRs to `main`/`dev`. The build takes a few minutes because Astro
+Browser tests import `test` from `e2e/fixtures.ts`, never from `@playwright/test`: it blocks
+other sites, so a run never counts as visits in Analytics or Clarity. First time on a
+machine: `npx playwright install chromium`.
+
+CI runs all five on PRs to `main`/`dev`. The build takes a few minutes because Astro
 generates ~1,400 responsive image variants from 127 source photos.
 
 No new dependency without justifying it. Beyond Astro and its integrations, the runtime
