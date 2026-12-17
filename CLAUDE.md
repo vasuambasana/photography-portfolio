@@ -45,7 +45,7 @@ npm run validate   # content checks (orphan images, bad refs, alt text, pin coll
 npm run test       # vitest, pure logic in src/utils (fast, <1s)
 npm run check      # astro check / TypeScript
 npm run build      # the real test. Image processing is where things break
-npm run test:e2e   # Playwright in e2e/: lightbox, gallery filters, Labs. Tests dist/, so build first
+npm run test:e2e   # Playwright in e2e/, against dist/, so build first
 ```
 
 Browser tests import `test` from `e2e/fixtures.ts`, never from `@playwright/test`: it blocks
@@ -116,15 +116,16 @@ Pages), and off on the live site. `LABS_DEFAULT=on|off` overrides both. So `dev`
 Labs work is seen, and promoting to `main` ships it switched off until a visitor asks.
 
 Markup uses `labs-only` / `stable-only`; scripts check `labsOn()` from `scripts/labs.ts`.
-The design-system skill lists every experiment and how one graduates. Anything a Labs
-feature remembers stays in the visitor's browser (see the privacy page), never sent.
+The design-system skill lists every experiment and how one graduates. Still in Labs: colour
+match, the two games on `/play`, and the 404 page's torch. Anything the site remembers about
+a visit, Labs or not, stays in the visitor's browser (see the privacy page), never sent.
 
 Build-time measurements (palettes, colour rhymes, exposure values) come from
 `src/data/archive.ts`, computed once per build. Call `getArchive()`, don't re-read images.
 
 A Labs feature must not add weight to the stable pages. Anything bulky it needs goes in a
-build-time JSON endpoint fetched only when Labs is on and the feature is used, the way the
-gallery's "Your eye" uses `/labs-data/gallery.json`.
+build-time JSON endpoint fetched only when the feature is used, the way the gallery's "Your
+eye" uses `/data/gallery.json`.
 
 ## Ingest pipeline
 

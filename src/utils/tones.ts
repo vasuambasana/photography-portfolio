@@ -1,4 +1,4 @@
-// Tones in a photograph's file, for the viewfinder's histogram and spot meter (Labs).
+// Tones in a photograph's file, for the viewfinder's histogram and spot meter.
 // These read the published JPEG's pixel values: they describe the photograph as it is on
 // the page, not the light in the scene, and are labelled that way.
 

@@ -25,7 +25,7 @@ if (frame && state) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // A shuffled order that starts with the photograph already showing.
-  // After dark (Labs), stepping stays among the night photographs.
+  // After dark, stepping stays among the night photographs.
   const rest = list
     .map((_, i) => i)
     .filter((i) => i !== state.index && (!state.night || list[i].night));
@@ -102,8 +102,8 @@ if (frame && state) {
   const section = frame.closest('section');
   if (section) onSwipe(section, { left: () => show(1), right: () => show(-1) });
 
-  // Labs: shake a phone for another photograph.
-  if (document.documentElement.classList.contains('labs')) listenForShake(() => show(1));
+  // Shake a phone for another photograph.
+  listenForShake(() => show(1));
 
   const first = frame.querySelector<HTMLImageElement>('#hero-img');
   if (first?.complete) preload(1);

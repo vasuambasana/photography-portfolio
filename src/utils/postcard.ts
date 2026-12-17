@@ -1,4 +1,4 @@
-// Small pure helpers for the Labs cards and postcards (scripts/card-drawing.ts), kept
+// Small pure helpers for the settings cards and postcards (scripts/card-drawing.ts), kept
 // here so they are tested.
 
 const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];

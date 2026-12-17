@@ -1,4 +1,4 @@
-// "Your eye" (Labs, gallery): what a visitor's own looking says about them, from the
+// "Your eye" (gallery): what a visitor's own looking says about them, from the
 // photographs they have opened. Every line is a count over those photographs' recorded
 // settings and measured colours; nothing about the visitor leaves their browser.
 

@@ -480,7 +480,7 @@ html.theme-vt::view-transition-new(root) {
 }
 
 /* The hidden attribute always hides, even on elements whose class sets a display (a
-   .labs-tool button is inline-flex, which otherwise wins and shows a hidden button). */
+   .tool-btn button is inline-flex, which otherwise wins and shows a hidden button). */
 [hidden] {
   display: none !important;
 }
@@ -494,6 +494,11 @@ html.labs .stable-only {
   display: none !important;
 }
 
+/* Controls that do nothing without JavaScript (MotionHead.astro sets html.js). */
+html:not(.js) .js-only {
+  display: none !important;
+}
+
 html.labs .labs-switch-track {
   background-color: rgb(var(--color-text-accent));
   border-color: transparent;
@@ -504,7 +509,7 @@ html.labs .labs-switch-thumb {
   transform: translateX(20px);
 }
 
-.labs-tool {
+.tool-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -518,13 +523,13 @@ html.labs .labs-switch-thumb {
   transition: color 200ms ease-out, background-color 200ms ease-out;
 }
 
-.labs-tool:hover,
-.labs-tool[aria-pressed='true'] {
+.tool-btn:hover,
+.tool-btn[aria-pressed='true'] {
   color: rgb(var(--color-text-primary));
   background-color: rgb(var(--color-surface-overlay));
 }
 
-.labs-tool:disabled {
+.tool-btn:disabled {
   opacity: 0.6;
   cursor: progress;
 }
@@ -740,12 +745,12 @@ html.labs .labs-switch-thumb {
   }
 }
 
-/* Home hero after dark (Labs, pages/index.astro). */
-html.labs.hero-night .hero-night-note {
+/* Home hero after dark (pages/index.astro). */
+html.hero-night .hero-night-note {
   display: inline-block;
 }
 
-/* Gallery colour filter (Labs, pages/gallery/index.astro). The swatch colour is measured
+/* Gallery colour filter (pages/gallery/index.astro). The swatch colour is measured
    from the photographs, so it comes in as data (--swatch), not as a theme token. */
 .colour-btn {
   position: relative;
@@ -774,7 +779,7 @@ html.labs.hero-night .hero-night-note {
   box-shadow: 0 0 0 2px rgb(var(--color-surface-main)), 0 0 0 4px rgb(var(--color-text-primary));
 }
 
-/* Seen and new badges (Labs). Over a photograph, so plain white and black. */
+/* Seen and new badges. Over a photograph, so plain white and black. */
 .card-badge {
   position: absolute;
   top: 8px;
@@ -918,7 +923,7 @@ html:not(.torch-on) .lost-photo {
 }
 
 
-/* Your eye (Labs, scripts/your-eye.ts): the visitor's colour, as measured. */
+/* Your eye (scripts/your-eye.ts): the visitor's colour, as measured. */
 .eye-colours {
   position: absolute;
   top: 0;

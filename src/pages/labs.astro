@@ -15,33 +15,6 @@ const experiments = [
     cta: 'Show it a colour',
   },
   {
-    title: 'Postcards',
-    fresh: true,
-    where: 'On every photograph page, next to the settings card',
-    about:
-      "Any photograph as a postcard: the whole photograph on the front, your note on the back. The stamp is printed in the photograph's own colour with its shutter speed for a value, and the postmark has the day it was made, and the place when I know it. Send both sides as one picture.",
-    href: '/photo/highway-to-the-cosmos',
-    cta: 'Write one',
-  },
-  {
-    title: 'The page wears the photograph',
-    fresh: true,
-    where: 'On every photograph page',
-    about:
-      'Each photograph page takes its colour from the photograph: its links, its highlights, a faint tint to the page, all measured from the picture and checked so the text stays readable. Step from one photograph to the next and watch it change.',
-    href: '/photo/crimson-ascent',
-    cta: 'See one',
-  },
-  {
-    title: 'Your eye',
-    fresh: true,
-    where: 'In the gallery, once you have opened six photographs',
-    about:
-      'What you have been drawn to, from the photographs you opened: how many were made after dark, how long your lenses run, your colour. Worked out in your browser, with a card to share if you like.',
-    href: '/gallery#your-eye',
-    cta: 'See your eye',
-  },
-  {
     title: 'Phone or camera?',
     fresh: true,
     where: 'A game with no end',
@@ -57,38 +30,6 @@ const experiments = [
       'One frame from the archive and three dials: shutter speed, ISO and focal length. Guess what it was shot at, then see the real settings from the file.',
     href: '/play',
     cta: 'Play today',
-  },
-  {
-    title: 'Loupe and viewfinder',
-    where: 'On every photograph page',
-    about:
-      "Press and hold a photograph to look closer under a loupe. Press V for the camera's view: framing guides, the settings, a histogram of the file, and a spot meter that reads in stops wherever you point.",
-    href: '/photo/quiet-sentinel',
-    cta: 'Try it on a photograph',
-  },
-  {
-    title: 'Colour rhymes',
-    where: 'On every photograph page, and in the gallery',
-    about:
-      'Each photograph points to another, from a different year, with the same colours in it. In the gallery, pick any colour the archive holds and every photograph with it comes forward.',
-    href: '/gallery',
-    cta: 'Pick a colour',
-  },
-  {
-    title: 'What you have seen',
-    where: 'In the gallery',
-    about:
-      'Your browser remembers which photographs you have opened and which are new since your last visit. Nothing is sent anywhere.',
-    href: '/gallery',
-    cta: 'See your progress',
-  },
-  {
-    title: 'After dark',
-    where: 'On the home page',
-    about:
-      'If it is evening where you are, the home page leads with photographs made in low light. On a phone, shake it for another photograph.',
-    href: '/',
-    cta: 'Go home',
   },
 ];
 ---
@@ -121,13 +62,6 @@ const experiments = [
           </span>
           <span><span class="labs-only">Labs is on</span><span class="stable-only">Labs is off</span></span>
         </button>
-        <button
-          type="button"
-          data-forget-seen
-          class="labs-only text-body-sm text-text-secondary hover:text-text-primary underline decoration-border-subtle underline-offset-4"
-        >
-          Forget what I have seen
-        </button>
       </div>
     </header>
 
@@ -153,12 +87,7 @@ const experiments = [
 
   <script>
     import { labsOn } from '../scripts/labs';
-    import { forgetSeen } from '../scripts/seen';
 
     document.querySelectorAll('[data-labs-toggle]').forEach((b) => b.setAttribute('aria-checked', String(labsOn())));
-    document.querySelector('[data-forget-seen]')?.addEventListener('click', (e) => {
-      forgetSeen();
-      (e.currentTarget as HTMLButtonElement).textContent = 'Forgotten';
-    });
   </script>
 </BaseLayout>

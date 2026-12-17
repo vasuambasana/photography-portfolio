@@ -107,7 +107,7 @@ const phoneJson = JSON.stringify(phoneRounds).replace(/</g, '\\u003c');
           <input type="range" name={d.key} min={d.min} max={d.max} step="1" value={d.start} class="play-dial w-full" />
         </label>
       ))}
-      <button type="submit" class="labs-tool !bg-text-primary !text-surface-main">Check my guess</button>
+      <button type="submit" class="tool-btn !bg-text-primary !text-surface-main">Check my guess</button>
     </form>
 
     <div id="play-result" class="hidden mt-8" aria-live="polite">
@@ -122,8 +122,8 @@ const phoneJson = JSON.stringify(phoneRounds).replace(/</g, '\\u003c');
         <tbody id="play-rows" class="font-mono"></tbody>
       </table>
       <div class="mt-6 flex flex-wrap gap-2">
-        <button type="button" id="play-share" class="labs-tool">Share result</button>
-        <button type="button" id="play-practice" class="labs-tool">Practise on another</button>
+        <button type="button" id="play-share" class="tool-btn">Share result</button>
+        <button type="button" id="play-practice" class="tool-btn">Practise on another</button>
       </div>
     </div>
     </div>
@@ -148,7 +148,7 @@ const phoneJson = JSON.stringify(phoneRounds).replace(/</g, '\\u003c');
       <div data-phone-reveal hidden aria-live="polite" class="mt-5">
         <p class="font-display text-body-lg"><a data-phone-title class="no-underline text-text-primary hover:text-text-accent"></a></p>
         <p data-phone-settings class="mt-1 font-mono text-xs text-text-secondary"></p>
-        <button type="button" data-phone-next class="labs-tool mt-4">Next photograph &rarr;</button>
+        <button type="button" data-phone-next class="tool-btn mt-4">Next photograph &rarr;</button>
       </div>
     </div>
   </section>

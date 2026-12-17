@@ -1,4 +1,4 @@
-// Labs: press and hold a photograph to look at it under a loupe.
+// Press and hold a photograph to look at it under a loupe.
 //
 // A plain click (or tap) still opens the lightbox; a swipe still steps to the next
 // photograph. Only a press held still for a moment becomes the loupe, and once it has,

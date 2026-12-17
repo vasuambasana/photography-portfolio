@@ -1,4 +1,4 @@
-// Labs: the dialog behind "Settings card" and "Postcard" on a photo page. Both are drawn
+// The dialog behind "Settings card" and "Postcard" on a photo page. Both are drawn
 // in the browser (scripts/card-drawing.ts); what a visitor writes on a postcard goes into
 // their own picture and nowhere else.
 
