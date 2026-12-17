@@ -102,8 +102,9 @@ if (frame && state) {
   const section = frame.closest('section');
   if (section) onSwipe(section, { left: () => show(1), right: () => show(-1) });
 
-  // Shake a phone for another photograph.
-  listenForShake(() => show(1));
+  // Labs: shake a phone for another photograph. Not for everyone, because iOS asks the
+  // visitor for motion access first (see below).
+  if (document.documentElement.classList.contains('labs')) listenForShake(() => show(1));
 
   const first = frame.querySelector<HTMLImageElement>('#hero-img');
   if (first?.complete) preload(1);

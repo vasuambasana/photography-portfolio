@@ -49,6 +49,10 @@ test('Your eye asks for six photographs, then describes them', async ({ page }) 
   await expect(dialog.getByText(/^You've opened 6 of my \d+ photographs\.$/)).toBeVisible();
   await expect(dialog.locator('[data-eye-photos] li')).toHaveCount(6);
   await expect(dialog.getByText('Save image')).toBeVisible();
+
+  // What a visitor has looked at stays out of Clarity's recordings.
+  for (const el of [dialog, page.locator('#seen-progress'), page.locator('.card-badge').first()])
+    await expect(el).toHaveAttribute('data-clarity-mask', 'true');
 });
 
 test('the home page leads with night photographs only after dark', async ({ page }) => {

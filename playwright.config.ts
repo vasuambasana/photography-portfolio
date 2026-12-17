@@ -15,8 +15,8 @@ export default defineConfig({
     trace: 'retain-on-failure',
     // Partytown runs the analytics through a service worker; see e2e/fixtures.ts.
     serviceWorkers: 'block',
-    // Whether Labs starts on depends on which branch built dist/. Start every test with it
-    // off, as a visitor to the live site has it.
+    // Start every test with Labs off, as a visitor has it, even if dist/ was built with
+    // LABS_DEFAULT=on.
     storageState: {
       cookies: [],
       origins: [{ origin: baseURL, localStorage: [{ name: 'labs', value: 'off' }] }],

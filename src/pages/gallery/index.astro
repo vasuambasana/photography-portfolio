@@ -59,7 +59,7 @@ const social = await getImage({ src: sortedPhotos[0].data.image, width: 1200, he
             <span class="whitespace-nowrap px-2.5 py-0.5 rounded-full text-xs font-mono bg-surface-overlay text-text-secondary border border-subtle">
               {sortedPhotos.length} Photographs
             </span>
-            <span id="seen-progress" class="hidden whitespace-nowrap px-2.5 py-0.5 rounded-full text-xs font-mono text-text-secondary border border-subtle"></span>
+            <span id="seen-progress" data-clarity-mask="true" class="hidden whitespace-nowrap px-2.5 py-0.5 rounded-full text-xs font-mono text-text-secondary border border-subtle"></span>
             <button type="button" id="eye-open" class="tool-btn relative after:absolute after:-inset-3 whitespace-nowrap !min-h-0 !py-0.5 !px-2.5 text-xs font-mono" hidden>Your eye &rarr;</button>
           </div>
           <p class="text-body-sm text-text-secondary max-w-prose">
@@ -125,7 +125,7 @@ const social = await getImage({ src: sortedPhotos[0].data.image, width: 1200, he
     </div>
   </section>
 
-  <dialog id="eye-dialog" aria-label="Your eye" class="card-dialog rounded-2xl border border-subtle bg-surface-card text-text-primary p-5 sm:p-7 max-w-[min(92vw,560px)] w-full">
+  <dialog id="eye-dialog" data-clarity-mask="true" aria-label="Your eye" class="card-dialog rounded-2xl border border-subtle bg-surface-card text-text-primary p-5 sm:p-7 max-w-[min(92vw,560px)] w-full">
     <div class="flex items-center justify-between gap-3 mb-4">
       <p class="text-[10px] font-mono uppercase tracking-[0.2em] text-text-secondary">Your eye</p>
       <form method="dialog"><button class="tool-btn">Close</button></form>
@@ -237,6 +237,8 @@ const social = await getImage({ src: sortedPhotos[0].data.image, width: 1200, he
       })
     );
 
+    // Kept out of Clarity's recordings (data-clarity-mask), like everything on this page
+    // that says what a visitor has looked at: the privacy page promises it isn't sent.
     // What this visitor has opened, and what is new since they were last here.
     const seen = seenSlugs();
     const fresh = freshSlugs(cards.map((c) => c.dataset.slug ?? ''));
@@ -245,6 +247,7 @@ const social = await getImage({ src: sortedPhotos[0].data.image, width: 1200, he
       const label = fresh.has(slug) ? 'New' : seen.has(slug) ? 'Seen' : '';
       if (!label) return;
       const badge = document.createElement('span');
+      badge.dataset.clarityMask = 'true';
       badge.className = `card-badge ${label === 'New' ? 'card-badge-new' : ''}`;
       badge.textContent = label;
       card.append(badge);
