@@ -1,6 +1,5 @@
-// Labs data for the gallery, as a file of its own: the gallery page fetches it only when
-// a Labs feature needs it ("Your eye"), so
-// visitors on the stable site never download it.
+// Data for the gallery's "Your eye", as a file of its own: the page fetches it only when
+// a visitor opens that, so nobody else downloads it.
 
 import type { APIRoute } from 'astro';
 import { getImage } from 'astro:assets';

@@ -1,4 +1,4 @@
-// Labs: "Your eye". After a visitor has opened a handful of photographs, the gallery can
+// "Your eye". After a visitor has opened a handful of photographs, the gallery can
 // tell them what they have been drawn to (utils/eye.ts), and make a card of it to share.
 // It is worked out in their browser from what their browser remembers (scripts/seen.ts).
 

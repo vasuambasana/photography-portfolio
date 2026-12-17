@@ -1,4 +1,4 @@
-// Labs: the settings card and the postcard, drawn on canvases in the visitor's browser.
+// The settings card and the postcard, drawn on canvases in the visitor's browser.
 //
 // The photograph is always shown whole, at its own shape, never cropped. The settings
 // card is a screen object, so it takes the theme's colours. A postcard is paper: the

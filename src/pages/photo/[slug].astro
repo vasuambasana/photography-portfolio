@@ -36,7 +36,7 @@ export async function getStaticPaths() {
   // Links only ever ran journal -> photo. This is the way back, also built once.
   const mentions = journalMentions(sortJournal(publishedJournal(await getCollection('journal'))));
 
-  // Labs: measured palettes and each photograph's colour rhyme, computed once.
+  // Measured palettes and each photograph's colour rhyme, computed once.
   const archive = await getArchive();
   const bySlug = new Map<string, CollectionEntry<'photos'>>(photos.map((p) => [p.slug, p]));
 
@@ -116,7 +116,7 @@ const description = metaDescription(photo.body, alt);
 
 const dateLabel = date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 const palette = (facts?.palette ?? []).map((s) => ({ hex: s.hex, weight: Number(s.weight.toFixed(3)) }));
-// Everything the Labs scripts need, from the file and the measurements, nothing else.
+// Everything the loupe, viewfinder and cards need, from the file and the measurements, nothing else.
 const photoFacts = JSON.stringify({
   slug: photo.slug,
   title,
@@ -133,7 +133,7 @@ const photoFacts = JSON.stringify({
   palette,
 }).replace(/</g, '\\u003c');
 
-// Labs: the two palettes side by side under the colour rhyme, as measured.
+// The two palettes side by side under the colour rhyme, as measured.
 const rhymeRows = rhyme
   ? [
       { label: 'This', colours: palette },
@@ -141,16 +141,17 @@ const rhymeRows = rhyme
     ]
   : [];
 
-// Labs: the page takes its colour from the photograph. The accent is the photograph's
+// The page takes its colour from the photograph. The accent is the photograph's
 // own most vivid colour, already made readable in both themes (utils/palette.ts), and
-// the background leans towards it only as far as the body text allows.
+// the background leans towards it only as far as the body text allows. `html:root` so it
+// outranks the theme tokens in global.css wherever the stylesheet lands in the head.
 const accent = facts?.accent;
 const rgb = (c: number[]) => c.join(' ');
 const accentCss = accent
-  ? `html.labs{--color-text-accent:${rgb(accent.light)};` +
+  ? `html:root{--color-text-accent:${rgb(accent.light)};` +
     `--color-surface-main:${rgb(tintedSurface([250, 250, 250], accent.light, [113, 113, 122], 0.04))};` +
     `--selection-bg:rgba(${accent.light.join(',')},.22)}` +
-    `html.labs.dark{--color-text-accent:${rgb(accent.dark)};` +
+    `html:root.dark{--color-text-accent:${rgb(accent.dark)};` +
     `--color-surface-main:${rgb(tintedSurface([9, 9, 11], accent.dark, [161, 161, 170], 0.08))};` +
     `--selection-bg:rgba(${accent.dark.join(',')},.3)}`
   : '';
@@ -246,17 +247,17 @@ const accentCss = accent
       </a>
     </nav>
 
-    <!-- Labs: tools for looking at the photograph. -->
-    <div class="labs-only flex flex-wrap items-center justify-center gap-2 pb-2 text-body-sm">
-      <button type="button" data-viewfinder aria-pressed="false" class="labs-tool">
+    <!-- Tools for looking at the photograph. All of them need JavaScript. -->
+    <div class="js-only flex flex-wrap items-center justify-center gap-2 pb-2 text-body-sm">
+      <button type="button" data-viewfinder aria-pressed="false" class="tool-btn">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8V5a2 2 0 012-2h3M16 3h3a2 2 0 012 2v3M21 16v3a2 2 0 01-2 2h-3M8 21H5a2 2 0 01-2-2v-3"/><rect x="9" y="9" width="6" height="6"/></svg>
         Viewfinder <kbd class="hidden sm:inline font-mono text-[10px] opacity-60">V</kbd>
       </button>
-      <button type="button" data-card-open="card" class="labs-tool">
+      <button type="button" data-card-open="card" class="tool-btn">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><rect x="7" y="6" width="10" height="8"/><path d="M7 17h10"/></svg>
         Settings card
       </button>
-      <button type="button" data-card-open="postcard" class="labs-tool">
+      <button type="button" data-card-open="postcard" class="tool-btn">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="1.5"/><path d="M12 8v8"/><rect x="15" y="8" width="4" height="4"/><path d="M4.5 10h5M4.5 13h5"/></svg>
         Postcard
       </button>
@@ -314,7 +315,7 @@ const accentCss = accent
           )}
 
           {rhyme && (
-            <section aria-labelledby="rhyme-heading" class="labs-only pt-6 border-t border-subtle">
+            <section aria-labelledby="rhyme-heading" class="pt-6 border-t border-subtle">
               <h2 id="rhyme-heading" class="text-[10px] font-mono uppercase tracking-[0.2em] text-text-secondary mb-3">
                 Colour rhyme
               </h2>
@@ -425,7 +426,7 @@ const accentCss = accent
         <button type="button" role="tab" data-card-mode="card" aria-selected="true" class="card-tab">Settings card</button>
         <button type="button" role="tab" data-card-mode="postcard" aria-selected="false" class="card-tab">Postcard</button>
       </div>
-      <form method="dialog"><button class="labs-tool">Close</button></form>
+      <form method="dialog"><button class="tool-btn">Close</button></form>
     </div>
     <div data-card-panel="card">
       <img alt={`Settings card for ${title}`} class="w-full h-auto rounded-lg border border-subtle" />
@@ -450,8 +451,8 @@ const accentCss = accent
       </label>
     </div>
     <div class="mt-4 flex flex-wrap items-center gap-2 justify-end">
-      <button type="button" data-card-share class="labs-tool" hidden>Share</button>
-      <a data-card-save class="labs-tool no-underline">Save image</a>
+      <button type="button" data-card-share class="tool-btn" hidden>Share</button>
+      <a data-card-save class="tool-btn no-underline">Save image</a>
     </div>
   </dialog>
   <script is:inline type="application/json" id="photo-facts" set:html={photoFacts} />
@@ -460,7 +461,6 @@ const accentCss = accent
 <script>
   import { ALL_FILTER, getActiveFilter, withFilter } from '../../utils/filter';
   import { onSwipe } from '../../scripts/swipe';
-  import { labsOn } from '../../scripts/labs';
   import { attachLoupe, loupeEngaged } from '../../scripts/loupe';
   import { attachViewfinder, readFacts } from '../../scripts/viewfinder';
   import { attachCards } from '../../scripts/card-dialog';
@@ -496,10 +496,9 @@ const accentCss = accent
     });
   }
 
-  // Labs.
   const facts = readFacts();
   const img = document.getElementById('vt-photo') as HTMLImageElement | null;
-  if (labsOn() && facts && img) {
+  if (facts && img) {
     markSeen(facts.slug);
     attachLoupe(img, facts.full);
     attachViewfinder(img, facts, [...document.querySelectorAll<HTMLButtonElement>('[data-viewfinder]')]);

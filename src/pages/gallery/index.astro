@@ -10,7 +10,7 @@ import { getArchive } from '../../data/archive';
 const allPhotos = await getCollection('photos');
 const sortedPhotos = sortPhotos(allPhotos);
 
-// Labs: the colours of the whole archive, measured from the photographs, each with the
+// The colours of the whole archive, measured from the photographs, each with the
 // photographs that hold it.
 const { swatches } = await getArchive();
 const colourOf = new Map<string, number[]>();
@@ -59,8 +59,8 @@ const social = await getImage({ src: sortedPhotos[0].data.image, width: 1200, he
             <span class="whitespace-nowrap px-2.5 py-0.5 rounded-full text-xs font-mono bg-surface-overlay text-text-secondary border border-subtle">
               {sortedPhotos.length} Photographs
             </span>
-            <span id="seen-progress" class="labs-only hidden whitespace-nowrap px-2.5 py-0.5 rounded-full text-xs font-mono text-text-secondary border border-subtle"></span>
-            <button type="button" id="eye-open" class="labs-only labs-tool whitespace-nowrap !min-h-0 !py-0.5 !px-2.5 text-xs font-mono" hidden>Your eye &rarr;</button>
+            <span id="seen-progress" class="hidden whitespace-nowrap px-2.5 py-0.5 rounded-full text-xs font-mono text-text-secondary border border-subtle"></span>
+            <button type="button" id="eye-open" class="tool-btn relative after:absolute after:-inset-3 whitespace-nowrap !min-h-0 !py-0.5 !px-2.5 text-xs font-mono" hidden>Your eye &rarr;</button>
           </div>
           <p class="text-body-sm text-text-secondary max-w-prose">
             A visual archive of architecture, nature, street, and twilight captures.
@@ -94,8 +94,8 @@ const social = await getImage({ src: sortedPhotos[0].data.image, width: 1200, he
         </nav>
       </div>
 
-      <!-- Labs: pick a colour; choose how to see the archive. -->
-      <div class="labs-only flex flex-wrap items-center justify-between gap-3 mb-6">
+      <!-- Pick a colour. Needs JavaScript, like everything it filters. -->
+      <div class="js-only flex flex-wrap items-center justify-between gap-3 mb-6">
         <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter photos by colour">
           <span class="text-[10px] font-mono uppercase tracking-[0.15em] text-text-secondary mr-1">Colour</span>
           {swatches.map((s, i) => (
@@ -128,24 +128,23 @@ const social = await getImage({ src: sortedPhotos[0].data.image, width: 1200, he
   <dialog id="eye-dialog" aria-label="Your eye" class="card-dialog rounded-2xl border border-subtle bg-surface-card text-text-primary p-5 sm:p-7 max-w-[min(92vw,560px)] w-full">
     <div class="flex items-center justify-between gap-3 mb-4">
       <p class="text-[10px] font-mono uppercase tracking-[0.2em] text-text-secondary">Your eye</p>
-      <form method="dialog"><button class="labs-tool">Close</button></form>
+      <form method="dialog"><button class="tool-btn">Close</button></form>
     </div>
     <div data-eye-body class="relative"></div>
     <p data-eye-only class="mt-6 mb-2 text-[10px] font-mono uppercase tracking-[0.15em] text-text-secondary">The last ones you opened</p>
     <ul data-eye-only data-eye-photos class="grid grid-cols-3 gap-1.5"></ul>
-    <p class="mt-4 text-caption text-text-secondary">Worked out in your browser from what it remembers. Nothing is sent anywhere.</p>
+    <p class="mt-4 text-caption text-text-secondary">Worked out in your browser from what it remembers. Nothing is sent anywhere, and you can <a href="/privacy#remembers">make it forget</a>.</p>
     <div data-eye-only class="mt-4 flex flex-wrap items-center gap-2 justify-end">
-      <button type="button" data-eye-share class="labs-tool" hidden>Share</button>
-      <a data-eye-save class="labs-tool no-underline" hidden>Save image</a>
+      <button type="button" data-eye-share class="tool-btn" hidden>Share</button>
+      <a data-eye-save class="tool-btn no-underline" hidden>Save image</a>
     </div>
   </dialog>
 
   <script>
     import { ALL_FILTER, getActiveFilter, matchesFilter, withFilter } from '../../utils/filter';
-    import { labsOn } from '../../scripts/labs';
     import { freshSlugs, seenSlugs } from '../../scripts/seen';
     import { EYE_MINIMUM, showEyeNotYet, showYourEye } from '../../scripts/your-eye';
-    import { labsData } from '../../scripts/gallery-labs';
+    import { galleryData } from '../../scripts/gallery-data';
 
     const grid = document.getElementById('portfolio-grid')!;
     const cards = [...grid.querySelectorAll<HTMLElement>(':scope > [data-category]')];
@@ -154,11 +153,10 @@ const social = await getImage({ src: sortedPhotos[0].data.image, width: 1200, he
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     let filter = getActiveFilter();
-    // Labs colour filter. Deliberately not in the URL: the category in ?filter= is what
+    // The colour filter. Deliberately not in the URL: the category in ?filter= is what
     // the photo pages, filmstrip and lightbox follow, and a colour is only a way of looking.
     let colour: string | null = null;
     const colourButtons = document.querySelectorAll<HTMLButtonElement>('.colour-btn');
-    const labs = labsOn();
 
     // The pressed look comes from aria-pressed alone (aria-pressed: variants in the markup),
     // so it cannot drift from what assistive tech is told, and hover never overrides it.
@@ -239,45 +237,43 @@ const social = await getImage({ src: sortedPhotos[0].data.image, width: 1200, he
       })
     );
 
-    // Labs: what this visitor has opened, and what is new since they were last here.
-    if (labs) {
-      const seen = seenSlugs();
-      const fresh = freshSlugs(cards.map((c) => c.dataset.slug ?? ''));
-      cards.forEach((card) => {
-        const slug = card.dataset.slug ?? '';
-        const label = fresh.has(slug) ? 'New' : seen.has(slug) ? 'Seen' : '';
-        if (!label) return;
-        const badge = document.createElement('span');
-        badge.className = `card-badge ${label === 'New' ? 'card-badge-new' : ''}`;
-        badge.textContent = label;
-        card.append(badge);
-      });
-      const opened = cards.filter((c) => seen.has(c.dataset.slug ?? '')).length;
-      const progress = document.getElementById('seen-progress');
-      if (progress && opened > 0) {
-        progress.textContent = opened === cards.length ? `You've seen all ${cards.length}` : `You've seen ${opened} of ${cards.length}`;
-        progress.classList.remove('hidden');
-      }
+    // What this visitor has opened, and what is new since they were last here.
+    const seen = seenSlugs();
+    const fresh = freshSlugs(cards.map((c) => c.dataset.slug ?? ''));
+    cards.forEach((card) => {
+      const slug = card.dataset.slug ?? '';
+      const label = fresh.has(slug) ? 'New' : seen.has(slug) ? 'Seen' : '';
+      if (!label) return;
+      const badge = document.createElement('span');
+      badge.className = `card-badge ${label === 'New' ? 'card-badge-new' : ''}`;
+      badge.textContent = label;
+      card.append(badge);
+    });
+    const opened = cards.filter((c) => seen.has(c.dataset.slug ?? '')).length;
+    const progress = document.getElementById('seen-progress');
+    if (progress && opened > 0) {
+      progress.textContent = opened === cards.length ? `You've seen all ${cards.length}` : `You've seen ${opened} of ${cards.length}`;
+      progress.classList.remove('hidden');
+    }
 
-      const eyeDialog = document.getElementById('eye-dialog') as HTMLDialogElement | null;
-      const eyeOpen = document.getElementById('eye-open') as HTMLButtonElement | null;
-      if (eyeDialog && eyeOpen) {
-        // Always there with Labs on; before six photographs it says how many more to open.
-        eyeOpen.hidden = false;
-        const openEye = async () => {
-          if (seen.size < EYE_MINIMUM) {
-            showEyeNotYet(eyeDialog, seen.size);
-            return;
-          }
-          try {
-            await showYourEye(eyeDialog, await labsData(), [...seen]);
-          } catch {
-            // The data didn't arrive; the button can be pressed again.
-          }
-        };
-        eyeOpen.addEventListener('click', openEye);
-        if (location.hash === '#your-eye') openEye();
-      }
+    const eyeDialog = document.getElementById('eye-dialog') as HTMLDialogElement | null;
+    const eyeOpen = document.getElementById('eye-open') as HTMLButtonElement | null;
+    if (eyeDialog && eyeOpen) {
+      // Always there; before six photographs it says how many more to open.
+      eyeOpen.hidden = false;
+      const openEye = async () => {
+        if (seen.size < EYE_MINIMUM) {
+          showEyeNotYet(eyeDialog, seen.size);
+          return;
+        }
+        try {
+          await showYourEye(eyeDialog, await galleryData(), [...seen]);
+        } catch {
+          // The data didn't arrive; the button can be pressed again.
+        }
+      };
+      eyeOpen.addEventListener('click', openEye);
+      if (location.hash === '#your-eye') openEye();
     }
 
     render();

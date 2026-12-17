@@ -104,6 +104,15 @@ What exists, so it gets reused rather than rebuilt:
 | Lightbox | `ClickableImage.tsx`, `Lightbox.tsx` | Zooms out of the page photo; swipe down to close, sideways to step |
 | Home hero | `pages/index.astro`, `scripts/hero.ts` | A different photograph each visit, landscape pool on wide screens and portrait on phones; steps only when asked (button or swipe), never on its own |
 | Swipe | `scripts/swipe.ts` `onSwipe()` | Horizontal one-finger swipe; vertical scroll and pinch stay native. Photo page and hero use it. `enabled()` lets another gesture (the loupe) stand it down |
+| Loupe | `scripts/loupe.ts` | Press and hold the photo page image; releases swallow the click |
+| Viewfinder | `scripts/viewfinder.ts` | V or the button: framing guides and the file's settings over the picture |
+| Settings card, postcard | `scripts/card-dialog.ts`, `scripts/card-drawing.ts`, `utils/postcard.ts` | Canvas card sized to the photo (contained, never cropped). Postcard at the photo's own shape: the whole photo edge to edge on the front; the back has the visitor's note, a VA stamp in the photo's colour valued at its shutter speed, and a postmark from the recorded date and place (`backLayout()` keeps it all apart for any shape); Front/Back buttons, turns over in 3D |
+| Histogram, spot meter | `scripts/viewfinder.ts`, `utils/tones.ts` | In the viewfinder: luma histogram of the file; hover reads stops from middle grey |
+| Colour rhyme | `data/archive.ts`, `utils/palette.ts` | Nearest 8-colour palette from another year, measured at build time with sharp; shown as chips |
+| Photo accent | `pages/photo/[slug].astro`, `accentFromPalette()` | The page's accent (and a faint surface tint) from the photo's most vivid colour, held to 4.5:1 in both themes |
+| Colour filter, seen | gallery page, `scripts/seen.ts` | One swatch per colour family the archive holds (`FAMILIES`); opened and new-since-last-visit badges. The privacy page has the button that forgets |
+| Your eye | `scripts/your-eye.ts`, `utils/eye.ts` | After six opened photos: after-dark share, lens lean, subject, colour; shareable card |
+| After dark, shake | `pages/index.astro`, `scripts/hero.ts` | After 8pm local, the hero leads with EV < 5 photos; shake a phone for another |
 
 ### Labs
 
@@ -111,21 +120,13 @@ Experiments ship behind the Labs switch (`scripts/labs.ts`, class `html.labs` se
 `MotionHead.astro`), listed on `/labs`. Mark their markup `labs-only` (or `stable-only` for
 the text shown with Labs off) and check `labsOn()` before wiring behaviour. A Labs-only page
 renders `<LabsGate>` for visitors who haven't opted in. When an experiment graduates, remove
-the class and the guard, move its row up into the table above, and take it off `/labs`.
+the class and the guard, move its row up into the table above, and take it off `/labs`. Name shared
+styles for what they are (`.tool-btn`), and use `js-only` for controls that need JavaScript.
 
 | Piece | Where | What it does |
 | --- | --- | --- |
-| Loupe | `scripts/loupe.ts` | Press and hold the photo page image; releases swallow the click |
-| Viewfinder | `scripts/viewfinder.ts` | V or the button: framing guides and the file's settings over the picture |
-| Settings card, postcard | `scripts/card-dialog.ts`, `scripts/card-drawing.ts`, `utils/postcard.ts` | Canvas card sized to the photo (contained, never cropped). Postcard at the photo's own shape: the whole photo edge to edge on the front; the back has the visitor's note, a VA stamp in the photo's colour valued at its shutter speed, and a postmark from the recorded date and place (`backLayout()` keeps it all apart for any shape); Front/Back buttons, turns over in 3D |
-| Histogram, spot meter | `scripts/viewfinder.ts`, `utils/tones.ts` | In the viewfinder: luma histogram of the file; hover reads stops from middle grey |
-| Colour rhyme | `data/archive.ts`, `utils/palette.ts` | Nearest 8-colour palette from another year, measured at build time with sharp; shown as chips |
-| Photo accent | `pages/photo/[slug].astro`, `accentFromPalette()` | The page's accent (and a faint surface tint) from the photo's most vivid colour, held to 4.5:1 in both themes |
-| Colour filter, seen | gallery page, `scripts/seen.ts` | One swatch per colour family the archive holds (`FAMILIES`); film-strip view; opened and new-since-last-visit badges |
-| Your eye | `scripts/your-eye.ts`, `utils/eye.ts` | After six opened photos: after-dark share, lens lean, subject, colour; shareable card |
 | Colour match | `pages/match.astro` | Camera, picture or picked colour matched to the archive's palettes on the device, with hysteresis |
 | Phone or camera? | `scripts/phone-or-camera.ts` | Second game on `/play` (`#phone`); answer is the recorded make (`isPhone()`) |
-| After dark, shake | `pages/index.astro`, `scripts/hero.ts` | After 8pm local, the hero leads with EV < 5 photos; shake a phone for another |
 | Guess the exposure | `pages/play.astro`, `utils/game.ts` | Daily photo, three log-scale dials, scored in stops |
 | Torch | `pages/404.astro` | The lost page is dark; a torch follows the pointer or focus |
 

@@ -38,7 +38,7 @@ async function heroEntry(p: Photo, widths: number[]) {
     srcset: variants.map((v, i) => `${v.src} ${widths[i]}w`).join(', '),
     src: variants[variants.length - 1].src,
     develop: developDuration(p.data.cameraSpecs?.shutterSpeed),
-    // Labs: made in low light, by its own settings (EV below 5 is a lit street at night
+    // Made in low light, by its own settings (EV below 5 is a lit street at night
     // or darker). Only what the file recorded; a photo without settings is never "night".
     night: (exposureValue(p.data.cameraSpecs) ?? Infinity) < 5,
   };
@@ -93,11 +93,11 @@ const social = await getImage({ src: heroPhoto.data.image, width: 1200, height: 
             const list = pool[orientation].length ? pool[orientation] : pool.landscape;
             let last = null;
             try { last = localStorage.getItem('hero-last'); } catch {}
-            // Labs: after dark where the visitor is, lead with photographs made after dark.
+            // After dark where the visitor is, lead with photographs made after dark.
             const hour = new Date().getHours();
             let choices = list.map((_, i) => i);
             let night = false;
-            if (document.documentElement.classList.contains('labs') && (hour >= 20 || hour < 6)) {
+            if (hour >= 20 || hour < 6) {
               const dark = choices.filter((i) => list[i].night);
               if (dark.length >= 3) { choices = dark; night = true; }
             }

@@ -1,11 +1,14 @@
 import { expect, test } from './fixtures';
 
 test('the switch turns Labs on across the site, and off again', async ({ page }) => {
-  const colours = page.getByRole('group', { name: 'Filter photos by colour' });
+  // The games are still an experiment: with Labs off, /play only says so.
+  const game = page.getByRole('button', { name: 'Check my guess' });
+  const gate = page.getByRole('heading', { name: /still an experiment/ });
   const toggle = page.getByRole('switch');
 
-  await page.goto('/gallery/');
-  await expect(colours).toBeHidden();
+  await page.goto('/play/');
+  await expect(gate).toBeVisible();
+  await expect(game).toBeHidden();
 
   await page.goto('/labs/');
   await expect(toggle).toHaveAttribute('aria-checked', 'false');
@@ -13,15 +16,16 @@ test('the switch turns Labs on across the site, and off again', async ({ page })
   await expect(toggle).toHaveAttribute('aria-checked', 'true');
   await expect(toggle).toHaveText(/Labs is on/);
 
-  await page.goto('/gallery/');
-  await expect(colours).toBeVisible();
+  await page.goto('/play/');
+  await expect(game).toBeVisible();
+  await expect(gate).toBeHidden();
 
   await page.goto('/labs/');
   await toggle.click();
   await expect(toggle).toHaveAttribute('aria-checked', 'false');
 
-  await page.goto('/gallery/');
-  await expect(colours).toBeHidden();
+  await page.goto('/play/');
+  await expect(gate).toBeVisible();
 });
 
 test('?labs=on is remembered and dropped from the address', async ({ page }) => {

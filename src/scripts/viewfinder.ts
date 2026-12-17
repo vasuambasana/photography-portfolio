@@ -1,4 +1,4 @@
-// Labs: see a photograph the way the camera's screen showed it, framing guides and the
+// See a photograph the way the camera's screen showed it, framing guides and the
 // settings along the bottom. Every number is from the file; a setting the file didn't
 // record is left off rather than filled in. The histogram and the spot meter (move the
 // pointer over the picture) read the published file's own pixels.

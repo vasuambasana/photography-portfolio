@@ -63,16 +63,16 @@ const photosJson = JSON.stringify(photos).replace(/</g, '\\u003c');
         <div id="match-source-chips" class="palette-chips mt-3" aria-hidden="true"></div>
 
         <div class="flex flex-wrap items-center gap-2 mt-4">
-          <button type="button" id="match-camera" class="labs-tool">
+          <button type="button" id="match-camera" class="tool-btn">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
             Use my camera
           </button>
-          <button type="button" id="match-hold" class="labs-tool" aria-pressed="false" hidden>Hold</button>
-          <label class="labs-tool cursor-pointer">
+          <button type="button" id="match-hold" class="tool-btn" aria-pressed="false" hidden>Hold</button>
+          <label class="tool-btn cursor-pointer">
             Choose a picture
             <input type="file" id="match-file" accept="image/*" class="sr-only" />
           </label>
-          <label class="labs-tool cursor-pointer">
+          <label class="tool-btn cursor-pointer">
             Pick a colour
             <input type="color" id="match-colour" value="#3a78c2" class="match-colour-input" />
           </label>
